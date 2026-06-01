@@ -1,0 +1,455 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>1180</width><height>740</height></rect>
+  </property>
+  <property name="windowTitle">
+   <string>Лабораторная работа №4 — Визуализация 3D поверхности</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="rootLayout">
+    <item>
+     <widget class="Viewport" name="viewport" native="true">
+      <property name="minimumSize"><size><width>600</width><height>400</height></size></property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QScrollArea" name="scrollArea">
+      <property name="minimumSize"><size><width>340</width><height>0</height></size></property>
+      <property name="maximumSize"><size><width>400</width><height>16777215</height></size></property>
+      <property name="widgetResizable"><bool>true</bool></property>
+      <property name="horizontalScrollBarPolicy"><enum>Qt::ScrollBarAsNeeded</enum></property>
+      <widget class="QWidget" name="panel">
+       <layout class="QVBoxLayout" name="panelLayout">
+    <item>
+     <widget class="QGroupBox" name="fileBox">
+      <property name="title"><string>Файл</string></property>
+      <layout class="QVBoxLayout" name="fileBoxLayout">
+       <item>
+        <widget class="QPushButton" name="openButton">
+         <property name="text"><string>Открыть файл…</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="fileEdit">
+         <property name="readOnly"><bool>true</bool></property>
+         <property name="placeholderText"><string>файл не выбран</string></property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="normBox">
+      <property name="title"><string>Нормировка и шаг</string></property>
+      <layout class="QVBoxLayout" name="normBoxLayout">
+      <item>
+       <layout class="QHBoxLayout" name="stepXSliderRow">
+        <item>
+         <widget class="QLabel" name="stepXSliderLabel">
+          <property name="minimumSize"><size><width>72</width><height>0</height></size></property>
+          <property name="text"><string>Шаг X:</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QSlider" name="stepXSlider">
+          <property name="minimumSize"><size><width>110</width><height>0</height></size></property>
+          <property name="orientation"><enum>Qt::Horizontal</enum></property>
+          <property name="minimum"><number>1</number></property>
+          <property name="maximum"><number>5000</number></property>
+          <property name="value"><number>100</number></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="RealSpinBox" name="stepXSpin">
+          <property name="minimumSize"><size><width>88</width><height>0</height></size></property>
+          <property name="maximumSize"><size><width>88</width><height>16777215</height></size></property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="stepYSliderRow">
+        <item>
+         <widget class="QLabel" name="stepYSliderLabel">
+          <property name="minimumSize"><size><width>72</width><height>0</height></size></property>
+          <property name="text"><string>Шаг Y:</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QSlider" name="stepYSlider">
+          <property name="minimumSize"><size><width>110</width><height>0</height></size></property>
+          <property name="orientation"><enum>Qt::Horizontal</enum></property>
+          <property name="minimum"><number>1</number></property>
+          <property name="maximum"><number>5000</number></property>
+          <property name="value"><number>100</number></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="RealSpinBox" name="stepYSpin">
+          <property name="minimumSize"><size><width>88</width><height>0</height></size></property>
+          <property name="maximumSize"><size><width>88</width><height>16777215</height></size></property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="stepZSliderRow">
+        <item>
+         <widget class="QLabel" name="stepZSliderLabel">
+          <property name="minimumSize"><size><width>72</width><height>0</height></size></property>
+          <property name="text"><string>Шаг Z:</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QSlider" name="stepZSlider">
+          <property name="minimumSize"><size><width>110</width><height>0</height></size></property>
+          <property name="orientation"><enum>Qt::Horizontal</enum></property>
+          <property name="minimum"><number>1</number></property>
+          <property name="maximum"><number>5000</number></property>
+          <property name="value"><number>100</number></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="RealSpinBox" name="stepZSpin">
+          <property name="minimumSize"><size><width>88</width><height>0</height></size></property>
+          <property name="maximumSize"><size><width>88</width><height>16777215</height></size></property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="normRow">
+        <item><widget class="QLabel" name="normMinLabel"><property name="text"><string>Норм. мин:</string></property></widget></item>
+        <item>
+         <widget class="RealSpinBox" name="normMinSpin">
+          <property name="minimumSize"><size><width>82</width><height>0</height></size></property>
+          <property name="maximumSize"><size><width>82</width><height>16777215</height></size></property>
+         </widget>
+        </item>
+        <item><widget class="QLabel" name="normMaxLabel"><property name="text"><string>Норм. макс:</string></property></widget></item>
+        <item>
+         <widget class="RealSpinBox" name="normMaxSpin">
+          <property name="minimumSize"><size><width>82</width><height>0</height></size></property>
+          <property name="maximumSize"><size><width>82</width><height>16777215</height></size></property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="scaleBox">
+      <property name="title"><string>Масштаб</string></property>
+      <layout class="QVBoxLayout" name="scaleBoxLayout">
+      <item>
+       <layout class="QHBoxLayout" name="commonSliderRow">
+        <item>
+         <widget class="QLabel" name="commonSliderLabel">
+          <property name="minimumSize"><size><width>72</width><height>0</height></size></property>
+          <property name="text"><string>Общий:</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QSlider" name="commonSlider">
+          <property name="minimumSize"><size><width>110</width><height>0</height></size></property>
+          <property name="orientation"><enum>Qt::Horizontal</enum></property>
+          <property name="minimum"><number>-1000</number></property>
+          <property name="maximum"><number>1000</number></property>
+          <property name="value"><number>100</number></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="RealSpinBox" name="commonSpin">
+          <property name="minimumSize"><size><width>88</width><height>0</height></size></property>
+          <property name="maximumSize"><size><width>88</width><height>16777215</height></size></property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="scaleXSliderRow">
+        <item>
+         <widget class="QLabel" name="scaleXSliderLabel">
+          <property name="minimumSize"><size><width>72</width><height>0</height></size></property>
+          <property name="text"><string>Масштаб X:</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QSlider" name="scaleXSlider">
+          <property name="minimumSize"><size><width>110</width><height>0</height></size></property>
+          <property name="orientation"><enum>Qt::Horizontal</enum></property>
+          <property name="minimum"><number>-1000</number></property>
+          <property name="maximum"><number>1000</number></property>
+          <property name="value"><number>100</number></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="RealSpinBox" name="scaleXSpin">
+          <property name="minimumSize"><size><width>88</width><height>0</height></size></property>
+          <property name="maximumSize"><size><width>88</width><height>16777215</height></size></property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="scaleYSliderRow">
+        <item>
+         <widget class="QLabel" name="scaleYSliderLabel">
+          <property name="minimumSize"><size><width>72</width><height>0</height></size></property>
+          <property name="text"><string>Масштаб Y:</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QSlider" name="scaleYSlider">
+          <property name="minimumSize"><size><width>110</width><height>0</height></size></property>
+          <property name="orientation"><enum>Qt::Horizontal</enum></property>
+          <property name="minimum"><number>-1000</number></property>
+          <property name="maximum"><number>1000</number></property>
+          <property name="value"><number>100</number></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="RealSpinBox" name="scaleYSpin">
+          <property name="minimumSize"><size><width>88</width><height>0</height></size></property>
+          <property name="maximumSize"><size><width>88</width><height>16777215</height></size></property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="scaleZSliderRow">
+        <item>
+         <widget class="QLabel" name="scaleZSliderLabel">
+          <property name="minimumSize"><size><width>72</width><height>0</height></size></property>
+          <property name="text"><string>Масштаб Z:</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QSlider" name="scaleZSlider">
+          <property name="minimumSize"><size><width>110</width><height>0</height></size></property>
+          <property name="orientation"><enum>Qt::Horizontal</enum></property>
+          <property name="minimum"><number>-1000</number></property>
+          <property name="maximum"><number>1000</number></property>
+          <property name="value"><number>100</number></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="RealSpinBox" name="scaleZSpin">
+          <property name="minimumSize"><size><width>88</width><height>0</height></size></property>
+          <property name="maximumSize"><size><width>88</width><height>16777215</height></size></property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QLabel" name="scaleHint">
+        <property name="wordWrap"><bool>true</bool></property>
+        <property name="styleSheet"><string notr="true">color:#888; font-size:11px;</string></property>
+        <property name="text"><string>«Общий» меняет все три оси. Отрицательное значение отражает объект.</string></property>
+       </widget>
+      </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="rotateBox">
+      <property name="title"><string>Поворот (градусы)</string></property>
+      <layout class="QVBoxLayout" name="rotateBoxLayout">
+      <item>
+       <layout class="QHBoxLayout" name="rotXSliderRow">
+        <item>
+         <widget class="QLabel" name="rotXSliderLabel">
+          <property name="minimumSize"><size><width>72</width><height>0</height></size></property>
+          <property name="text"><string>Поворот X:</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QSlider" name="rotXSlider">
+          <property name="minimumSize"><size><width>110</width><height>0</height></size></property>
+          <property name="orientation"><enum>Qt::Horizontal</enum></property>
+          <property name="minimum"><number>-3600</number></property>
+          <property name="maximum"><number>3600</number></property>
+          <property name="value"><number>-620</number></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="RealSpinBox" name="rotXSpin">
+          <property name="minimumSize"><size><width>88</width><height>0</height></size></property>
+          <property name="maximumSize"><size><width>88</width><height>16777215</height></size></property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="rotYSliderRow">
+        <item>
+         <widget class="QLabel" name="rotYSliderLabel">
+          <property name="minimumSize"><size><width>72</width><height>0</height></size></property>
+          <property name="text"><string>Поворот Y:</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QSlider" name="rotYSlider">
+          <property name="minimumSize"><size><width>110</width><height>0</height></size></property>
+          <property name="orientation"><enum>Qt::Horizontal</enum></property>
+          <property name="minimum"><number>-3600</number></property>
+          <property name="maximum"><number>3600</number></property>
+          <property name="value"><number>0</number></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="RealSpinBox" name="rotYSpin">
+          <property name="minimumSize"><size><width>88</width><height>0</height></size></property>
+          <property name="maximumSize"><size><width>88</width><height>16777215</height></size></property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="rotZSliderRow">
+        <item>
+         <widget class="QLabel" name="rotZSliderLabel">
+          <property name="minimumSize"><size><width>72</width><height>0</height></size></property>
+          <property name="text"><string>Поворот Z:</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QSlider" name="rotZSlider">
+          <property name="minimumSize"><size><width>110</width><height>0</height></size></property>
+          <property name="orientation"><enum>Qt::Horizontal</enum></property>
+          <property name="minimum"><number>-3600</number></property>
+          <property name="maximum"><number>3600</number></property>
+          <property name="value"><number>-280</number></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="RealSpinBox" name="rotZSpin">
+          <property name="minimumSize"><size><width>88</width><height>0</height></size></property>
+          <property name="maximumSize"><size><width>88</width><height>16777215</height></size></property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="translateBox">
+      <property name="title"><string>Перенос</string></property>
+      <layout class="QVBoxLayout" name="translateBoxLayout">
+      <item>
+       <layout class="QHBoxLayout" name="moveXSliderRow">
+        <item>
+         <widget class="QLabel" name="moveXSliderLabel">
+          <property name="minimumSize"><size><width>72</width><height>0</height></size></property>
+          <property name="text"><string>Перенос X:</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QSlider" name="moveXSlider">
+          <property name="minimumSize"><size><width>110</width><height>0</height></size></property>
+          <property name="orientation"><enum>Qt::Horizontal</enum></property>
+          <property name="minimum"><number>-10000</number></property>
+          <property name="maximum"><number>10000</number></property>
+          <property name="value"><number>0</number></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="RealSpinBox" name="moveXSpin">
+          <property name="minimumSize"><size><width>88</width><height>0</height></size></property>
+          <property name="maximumSize"><size><width>88</width><height>16777215</height></size></property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="moveYSliderRow">
+        <item>
+         <widget class="QLabel" name="moveYSliderLabel">
+          <property name="minimumSize"><size><width>72</width><height>0</height></size></property>
+          <property name="text"><string>Перенос Y:</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QSlider" name="moveYSlider">
+          <property name="minimumSize"><size><width>110</width><height>0</height></size></property>
+          <property name="orientation"><enum>Qt::Horizontal</enum></property>
+          <property name="minimum"><number>-10000</number></property>
+          <property name="maximum"><number>10000</number></property>
+          <property name="value"><number>0</number></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="RealSpinBox" name="moveYSpin">
+          <property name="minimumSize"><size><width>88</width><height>0</height></size></property>
+          <property name="maximumSize"><size><width>88</width><height>16777215</height></size></property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="moveZSliderRow">
+        <item>
+         <widget class="QLabel" name="moveZSliderLabel">
+          <property name="minimumSize"><size><width>72</width><height>0</height></size></property>
+          <property name="text"><string>Перенос Z:</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QSlider" name="moveZSlider">
+          <property name="minimumSize"><size><width>110</width><height>0</height></size></property>
+          <property name="orientation"><enum>Qt::Horizontal</enum></property>
+          <property name="minimum"><number>-10000</number></property>
+          <property name="maximum"><number>10000</number></property>
+          <property name="value"><number>0</number></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="RealSpinBox" name="moveZSpin">
+          <property name="minimumSize"><size><width>88</width><height>0</height></size></property>
+          <property name="maximumSize"><size><width>88</width><height>16777215</height></size></property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QPushButton" name="resetButton">
+      <property name="text"><string>Сбросить вид</string></property>
+     </widget>
+    </item>
+    <item>
+     <spacer name="bottomSpacer">
+      <property name="orientation"><enum>Qt::Vertical</enum></property>
+      <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+     </spacer>
+    </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>Viewport</class>
+   <extends>QWidget</extends>
+   <header>viewport.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>RealSpinBox</class>
+   <extends>QDoubleSpinBox</extends>
+   <header>realspinbox.h</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>
